@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Cord Prolapse – Obstetric Emergency | MCN Review</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 0.375rem;
+            padding: 0 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover,
+        .recall-mode .reveal-text.revealed {
+            background-color: #d9f99d;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #65a30d; border-radius: 8px; }
+        .content-section { animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .quiz-feedback-correct { background-color: #dcfce7; border-left: 4px solid #22c55e; }
+        .quiz-feedback-wrong { background-color: #fee2e2; border-left: 4px solid #ef4444; }
+        .locked-section { opacity: 0.6; cursor: not-allowed; pointer-events: none; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { cord: { light: '#ecfccb', DEFAULT: '#65a30d', dark: '#4d7c0f' } } } }
+        }
+    </script>
+</head>
+<body class="bg-slate-100 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-cord-dark text-white p-4 flex justify-between items-center shadow-md z-30 shrink-0">
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none z-40">
+            <i class="fa-solid fa-bars text-2xl"></i>
+        </button>
+        <h1 class="font-bold text-lg absolute left-1/2 transform -translate-x-1/2 pointer-events-none">
+            <i class="fa-solid fa-exclamation-triangle mr-2"></i> Cord Prolapse
+        </h1>
+        <div class="w-8"></div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-80 bg-white shadow-2xl h-full absolute md:relative z-30 transition-transform duration-300 shrink-0 border-r border-slate-200">
+        <div class="p-6 bg-gradient-to-br from-cord-dark to-cord text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-hand-holding-medical mr-2"></i> Umbilical Cord Prolapse</h1>
+            <p class="text-sm text-lime-200 mt-1 font-medium">Obstetric Emergency · Pillitteri</p>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 bg-cord-light text-cord-dark border-r-4 border-cord-dark transition-colors"><i class="fa-solid fa-house w-6 nav-icon"></i><i class="fa-solid fa-lock w-6 hidden"></i> Home / Start</button></li>
+                <li><button onclick="showSection('definition')" id="btn-definition" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-book-open w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Definition & Epidemiology</button></li>
+                <li><button onclick="showSection('risk')" id="btn-risk" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-triangle-exclamation w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Risk Factors & Causes</button></li>
+                <li><button onclick="showSection('types')" id="btn-types" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-list w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Types (Overt, Occult, Presentation)</button></li>
+                <li><button onclick="showSection('clinical')" id="btn-clinical" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-stethoscope w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Clinical Manifestations & Diagnosis</button></li>
+                <li><button onclick="showSection('management')" id="btn-management" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-truck-medical w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Emergency Management</button></li>
+                <li><button onclick="showSection('nursing')" id="btn-nursing" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-user-nurse w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Nursing Care & Complications</button></li>
+                <li><button onclick="showSection('mnemonics')" id="btn-mnemonics" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors border-t border-slate-200 mt-2 locked-section"><i class="fa-solid fa-brain w-6 text-cord nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Mnemonics & Summary</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 text-slate-700 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-graduation-cap w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Final 50‑Item Exam</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        <div class="fixed top-16 md:top-4 right-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-cord mr-1"></i> Active Recall</span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 focus:outline-none shadow-inner pointer-events-none">
+                <div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div>
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+            <!-- HOME SECTION -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-slate-800 to-cord-dark text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white opacity-5 pointer-events-none"><i class="fa-solid fa-puzzle-piece text-[20rem]"></i></div>
+                    <div class="relative z-10">
+                        <div class="bg-white/10 backdrop-blur-sm inline-block p-4 rounded-full text-lime-300 mb-6 shadow-sm border border-white/20">
+                            <i class="fa-solid fa-hand-holding-medical text-5xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-300 mb-2 uppercase tracking-widest">Maternal & Child Health Nursing</h3>
+                        <h1 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight drop-shadow-md">Umbilical Cord Prolapse</h1>
+                        <div class="bg-white/10 backdrop-blur inline-block px-6 py-3 rounded-full mb-10 border border-white/20">
+                            <p class="text-lg text-white font-medium">Obstetric Emergency | <strong>Adele Pillitteri, 7e</strong></p>
+                        </div>
+                        <button onclick="unlockFirstSection()" class="bg-slate-600 hover:bg-slate-500 text-white font-black py-4 px-10 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto focus:outline-none">
+                            Begin Module <i class="fa-solid fa-arrow-right ml-3"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1. DEFINITION & EPIDEMIOLOGY -->
+            <section id="definition" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-cord pb-3"><i class="fa-solid fa-book-open text-cord mr-4"></i> Definition & Epidemiology</h2>
+                    <p><strong>Umbilical cord prolapse</strong> – descent of the umbilical cord alongside (or past) the presenting fetal part through the cervix, into or beyond the vagina, after rupture of membranes. It is an acute obstetric emergency because cord compression leads to fetal hypoxia, acidosis, and potential death.</p>
+                    <div class="grid md:grid-cols-2 gap-5 mt-4">
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong>📊 Incidence</strong><br><span class="reveal-text">0.2–0.6% of all deliveries (1 in 200–500 births). Higher with breech (1–2%), transverse lie (5–10%), and malpresentations.</span></div>
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong>⚠️ Significance</strong><br><span class="reveal-text">Perinatal mortality rate 10–20% (higher if diagnosis-to-delivery interval >30 min). Immediate recognition and intervention are critical.</span></div>
+                    </div>
+                    <div class="bg-cord-light p-3 rounded-lg mt-4"><i class="fa-regular fa-lightbulb"></i> <strong>Key concept:</strong> Cord prolapse is a “can’t miss” emergency. Every nurse should know the maneuvers to relieve compression while awaiting cesarean section.</div>
+                    <button onclick="openQuiz('definition')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- 2. RISK FACTORS & CAUSES -->
+            <section id="risk" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-cord pb-3"><i class="fa-solid fa-triangle-exclamation text-cord mr-4"></i> Risk Factors & Causes</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Malpresentation (highest risk):</strong> <span class="reveal-text">Breech (especially footling), transverse lie, oblique lie, face presentation.</span></li>
+                        <li><strong>Premature rupture of membranes (PROM):</strong> <span class="reveal-text">Especially with non‑engaged presenting part.</span></li>
+                        <li><strong>Polyhydramnios:</strong> <span class="reveal-text">Excess fluid increases risk of cord floating and prolapse at amniotomy.</span></li>
+                        <li><strong>Low birth weight / prematurity:</strong> <span class="reveal-text">Small fetus less likely to fill pelvic inlet.</span></li>
+                        <li><strong>Multiple gestation:</strong> <span class="reveal-text">Second twin at higher risk after delivery of first.</span></li>
+                        <li><strong>Uterine anomalies / pelvic tumors:</strong> <span class="reveal-text">Fibroids, pelvic contracture.</span></li>
+                        <li><strong>Iatrogenic:</strong> <span class="reveal-text">Amniotomy (artificial rupture of membranes) with high presenting part, placement of intrauterine pressure catheter, internal fetal scalp electrode.</span></li>
+                        <li><strong>Long umbilical cord:</strong> <span class="reveal-text">Cord >70 cm.</span></li>
+                    </ul>
+                    <div class="bg-amber-50 p-3 rounded-lg mt-4"><strong>⚠️ High‑risk procedures:</strong> <span class="reveal-text">Artificial rupture of membranes (AROM) when the presenting part is not engaged should be done with caution; auscultate FHR immediately after.</span></div>
+                    <button onclick="openQuiz('risk')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- 3. TYPES (OVERT, OCCULT, PRESENTATION) -->
+            <section id="types" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-cord pb-3"><i class="fa-solid fa-list text-cord mr-4"></i> Types of Cord Prolapse</h2>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="bg-green-50 p-4 rounded-xl"><strong>🔹 Overt (Frank) Prolapse</strong><br><span class="reveal-text">Cord lies below the presenting part, often visible at the vulva or felt on vaginal exam. Membranes are ruptured. Most common and emergent.</span></div>
+                        <div class="bg-green-50 p-4 rounded-xl"><strong>🔸 Occult (Hidden) Prolapse</strong><br><span class="reveal-text">Cord lies alongside the presenting part but not past it; membranes may be intact or ruptured. FHR abnormalities are the first sign. More difficult to diagnose.</span></div>
+                        <div class="bg-green-50 p-4 rounded-xl"><strong>🔹 Cord Presentation (Funis)</strong><br><span class="reveal-text">Cord lies between the presenting part and the cervix but membranes are still intact. May progress to overt prolapse after rupture. Often detected by palpation or ultrasound.</span></div>
+                        <div class="bg-green-50 p-4 rounded-xl"><strong>📊 Complete vs Partial</strong><br><span class="reveal-text">Complete: cord prolapsed beyond the vaginal introitus. Partial: cord only into the vagina.</span></div>
+                    </div>
+                    <div class="bg-slate-100 p-3 rounded-lg mt-4"><i class="fa-regular fa-message"></i> <strong>Clinical pearl:</strong> Occult prolapse should be suspected when variable decelerations occur after membrane rupture, especially with risk factors.</div>
+                    <button onclick="openQuiz('types')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- 4. CLINICAL MANIFESTATIONS & DIAGNOSIS -->
+            <section id="clinical" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-cord pb-3"><i class="fa-solid fa-stethoscope text-cord mr-4"></i> Clinical Manifestations & Diagnosis</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Visualization / palpation:</strong> <span class="reveal-text">Cord visible at the introitus or felt on vaginal examination as a pulsatile, rope‑like structure.</span></li>
+                        <li><strong>Fetal heart rate (FHR) abnormalities:</strong> <span class="reveal-text">Sudden variable decelerations, prolonged decelerations, bradycardia (especially after rupture of membranes or amniotomy).</span></li>
+                        <li><strong>Mother’s sensation:</strong> <span class="reveal-text">Feeling something coming out of the vagina, “something in the vagina.”</span></li>
+                        <li><strong>Diagnosis:</strong> <span class="reveal-text">Sterile vaginal exam is diagnostic. Ultrasound may detect cord presentation before rupture.</span></li>
+                        <li><strong>Critical time:</strong> <span class="reveal-text">Every minute counts. The goal is delivery within 30 minutes (ideally <20 min) from diagnosis.</span></li>
+                    </ul>
+                    <div class="bg-red-100 p-3 rounded-lg mt-4"><strong>🚨 “Any FHR abnormality after membrane rupture = suspect cord prolapse until proven otherwise.”</strong></div>
+                    <button onclick="openQuiz('clinical')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- 5. EMERGENCY MANAGEMENT -->
+            <section id="management" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-cord pb-3"><i class="fa-solid fa-truck-medical text-cord mr-4"></i> Emergency Management</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Immediate actions (mnemonic “C.O.R.D.”):</strong> <span class="reveal-text">C – Call for help (activate code/OR). O – Oxygen (10–12 L/min via face mask). R – Relieve pressure (manual elevation of presenting part). D – Delivery (expedited, usually C‑section).</span></li>
+                        <li><strong>Manual elevation of presenting part:</strong> <span class="reveal-text">Insert sterile gloved hand into vagina and lift the fetal head (or presenting part) off the cord. Keep hand in place until delivery.</span></li>
+                        <li><strong>Maternal positioning:</strong> <span class="reveal-text">Knee‑chest position or Trendelenburg (head down, feet elevated) to use gravity to reduce cord compression.</span></li>
+                        <li><strong>Prevent cord drying / vasospasm:</strong> <span class="reveal-text">Cover exposed cord with warm, sterile saline‑soaked gauze (prevent drying, which causes vasospasm). Do NOT attempt to replace cord into uterus.</span></li>
+                        <li><strong>Medications:</strong> <span class="reveal-text">Tocolytics (terbutaline) to relax uterus and reduce pressure on cord while preparing for C‑section. Fluid bolus to improve placental perfusion.</span></li>
+                        <li><strong>Delivery:</strong> <span class="reveal-text">Immediate cesarean section is standard if cervix not fully dilated. If fully dilated and rapid vaginal delivery possible (e.g., second twin), vacuum or forceps may be used.</span></li>
+                    </ul>
+                    <div class="bg-cord-light p-3 rounded-lg mt-4"><i class="fa-regular fa-clock"></i> <strong>“Time from diagnosis to delivery is the single most important determinant of fetal outcome.”</strong></div>
+                    <button onclick="openQuiz('management')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- 6. NURSING CARE & COMPLICATIONS -->
+            <section id="nursing" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-cord pb-3"><i class="fa-solid fa-user-nurse text-cord mr-4"></i> Nursing Care & Complications</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Prevention:</strong> <span class="reveal-text">Identify high‑risk patients (breech, polyhydramnios, multiple gestation). For amniotomy, ensure presenting part is engaged; listen to FHR immediately after rupture.</span></li>
+                        <li><strong>During emergency:</strong> <span class="reveal-text">Do not leave the patient; maintain manual elevation of presenting part; position mother knee‑chest or Trendelenburg; administer oxygen; start large‑bore IV; notify operating room; document all times.</span></li>
+                        <li><strong>Psychosocial support:</strong> <span class="reveal-text">Explain what is happening in brief, calm words; reassure mother that everything is being done for baby.</span></li>
+                        <li><strong>Complications:</strong> <span class="reveal-text">Fetal: hypoxic‑ischemic encephalopathy, cerebral palsy, stillbirth. Maternal: infection (chorioamnionitis), uterine atony, postpartum hemorrhage, psychological trauma.</span></li>
+                        <li><strong>Postpartum:</strong> <span class="reveal-text">Monitor for infection, provide neonatal support (NICU if needed), offer bereavement support if fetal demise.</span></li>
+                    </ul>
+                    <div class="bg-blue-50 p-3 rounded-lg mt-4"><i class="fa-regular fa-heart"></i> <strong>Nursing priority:</strong> “Hand in vagina until delivery” – the nurse may be the one holding the presenting part off the cord. Relief of pressure is life‑saving.</div>
+                    <button onclick="openQuiz('nursing')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Next</button>
+                </div>
+            </section>
+
+            <!-- 7. MNEMONICS & SUMMARY -->
+            <section id="mnemonics" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-4 border-b-2 border-cord pb-3"><i class="fa-solid fa-brain text-cord mr-4"></i> Mnemonics & Summary</h2>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="bg-lime-50 p-4 rounded-xl"><strong>📌 Risk factors “B.P.M.T.”</strong><br><span class="reveal-text">B – Breech/malpresentation, P – Prematurity / PROM, M – Multiple gestation, T – Transverse lie / Tumors (fibroids).</span></div>
+                        <div class="bg-lime-50 p-4 rounded-xl"><strong>🚨 Emergency management “C.O.R.D.”</strong><br><span class="reveal-text">C – Call for help, O – Oxygen, R – Relieve pressure (manual elevation), D – Deliver (cesarean).</span></div>
+                        <div class="bg-lime-50 p-4 rounded-xl"><strong>📏 Positioning mnemonics: “K.T.”</strong><br><span class="reveal-text">Knee‑chest or Trendelenburg (head down, feet up).</span></div>
+                        <div class="bg-lime-50 p-4 rounded-xl"><strong>🩺 Cord care: “S.W.A.”</strong><br><span class="reveal-text">S – Sterile, W – Warm saline, A – Avoid manipulation (do not push back).</span></div>
+                        <div class="bg-lime-50 p-4 rounded-xl"><strong>📋 Key FHR pattern</strong><br><span class="reveal-text">Variable decelerations → suspect cord compression; sudden bradycardia after ROM → prolapse until proven otherwise.</span></div>
+                        <div class="bg-lime-50 p-4 rounded-xl"><strong>📊 Types mnemonic: “O.O.C.”</strong><br><span class="reveal-text">Overt, Occult, Cord presentation (funis).</span></div>
+                    </div>
+                    <button onclick="openQuiz('mnemonics')" class="mt-6 w-full bg-slate-800 text-white font-black py-3 rounded-xl">Take Quiz → Unlock Final Exam</button>
+                </div>
+            </section>
+
+            <!-- FINAL EXAM SECTION -->
+            <section id="final_quiz_sec" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
+                    <i class="fa-solid fa-graduation-cap text-8xl text-amber-500 mb-6"></i>
+                    <h2 class="text-4xl font-black text-slate-800 mb-4">Final 50‑Item Exam: Cord Prolapse</h2>
+                    <p class="text-lg text-slate-600 mb-8 max-w-2xl">Covers definition, risk factors, types, clinical signs, emergency management, nursing care, complications, and mnemonics. Score ≥75% to pass.</p>
+                    <button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-slate-800 text-white font-black py-4 rounded-xl shadow-md text-xl">Start Final Exam</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- QUIZ MODAL -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2>
+            <div id="quiz-questions-container" class="space-y-4 mt-4"></div>
+            <button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-cord text-white font-bold py-4 rounded-xl shadow-lg">Submit Answers</button>
+            <div id="quiz-result-container" class="hidden mt-6 p-4 rounded-xl bg-slate-100"></div>
+        </div>
+    </div>
+
+    <script>
+        let unlockedSections = ['home'];
+        // QUIZZES (10 questions each)
+        const quizzes = {
+            definition: { title: "Definition & Epidemiology", next: "risk", questions: [
+                { q: "Umbilical cord prolapse is defined as:", options: ["Cord encircling fetal neck", "Cord descending alongside or past presenting part after ROM", "Cord knot", "Cord thrombosis"], ans: 1 },
+                { q: "Incidence of cord prolapse is approximately:", options: ["1 in 50 births", "1 in 200-500 births", "1 in 1000 births", "1 in 5000 births"], ans: 1 },
+                { q: "Perinatal mortality in cord prolapse is about:", options: ["1-2%", "10-20%", "30-40%", "50-60%"], ans: 1 },
+                { q: "Which factor most strongly predicts poor fetal outcome in cord prolapse?", options: ["Gestational age", "Time from diagnosis to delivery", "Parity", "Mode of delivery"], ans: 1 },
+                { q: "Cord prolapse occurs most commonly in which fetal presentation?", options: ["Vertex", "Breech (especially footling)", "Face", "Shoulder"], ans: 1 },
+                { q: "The critical time interval from diagnosis to delivery is ideally:", options: ["<10 minutes", "<20-30 minutes", "<60 minutes", "<120 minutes"], ans: 1 },
+                { q: "Maternal mortality from cord prolapse is:", options: ["High", "Low (but fetal mortality is high)", "Same as fetal", "Not applicable"], ans: 1 },
+                { q: "Which of the following increases risk of cord prolapse?", options: ["Engaged vertex", "Transverse lie", "Short umbilical cord", "Oligohydramnios"], ans: 1 },
+                { q: "What is the most common type of cord prolapse?", options: ["Occult", "Overt", "Funis", "Nuchal"], ans: 1 },
+                { q: "Cord prolapse is considered a:", options: ["Minor complication", "Obstetric emergency", "Expected event", "Self‑limiting condition"], ans: 1 }
+            ]},
+            risk: { title: "Risk Factors & Causes", next: "types", questions: [
+                { q: "Which of the following is the highest risk factor for cord prolapse?", options: ["Polyhydramnios", "Breech presentation", "Prematurity", "Multiple gestation"], ans: 1 },
+                { q: "Artificial rupture of membranes (AROM) increases risk if:", options: ["Head is engaged", "Presenting part is high", "Patient is multiparous", "Gestation is term"], ans: 1 },
+                { q: "Which condition predisposes to cord prolapse due to excess fluid?", options: ["Oligohydramnios", "Polyhydramnios", "PROM", "Preterm labor"], ans: 1 },
+                { q: "Second twin is at higher risk for cord prolapse after delivery of first because:", options: ["Uterus contracts vigorously", "Space becomes larger and cord may prolapse", "First twin compresses cord", "Placental abruption"], ans: 1 },
+                { q: "A long umbilical cord (>70 cm) is a risk factor because:", options: ["It knots easily", "It can easily slip past presenting part", "It is more fragile", "It causes vasa previa"], ans: 1 },
+                { q: "Which of the following is NOT a risk factor for cord prolapse?", options: ["Footling breech", "Low birth weight", "Deeply engaged vertex", "Polyhydramnios"], ans: 2 },
+                { q: "Internal fetal monitoring (scalp electrode) can cause:", options: ["Cord prolapse", "Cord laceration", "Maternal infection", "None"], ans: 1 },
+                { q: "Uterine anomalies (bicornuate) increase risk because:", options: ["Malpresentation is common", "Cord is shorter", "Placenta is previa", "Polyhydramnios"], ans: 0 },
+                { q: "Prematurity is a risk factor because:", options: ["Fetal head is small and may not fill inlet", "Cord is longer", "Amniotic fluid is decreased", "Placenta is large"], ans: 0 },
+                { q: "Which of the following maternal conditions increases risk of cord prolapse?", options: ["Gestational diabetes", "Pelvic tumors (fibroids)", "Chronic hypertension", "Hypothyroidism"], ans: 1 }
+            ]},
+            types: { title: "Types (Overt, Occult, Presentation)", next: "clinical", questions: [
+                { q: "In overt cord prolapse, the cord is:", options: ["Alongside presenting part, membranes intact", "Visible at the vulva or felt on exam after ROM", "Around fetal neck", "In the uterus only"], ans: 1 },
+                { q: "Occult cord prolapse is characterized by:", options: ["Cord seen externally", "Cord adjacent to presenting part, membranes may be intact or ruptured", "Cord presentation only", "Cord rupture"], ans: 1 },
+                { q: "Cord presentation (funis) refers to:", options: ["Cord between presenting part and cervix with intact membranes", "Cord prolapse after ROM", "Cord around neck", "Cord knot"], ans: 0 },
+                { q: "Which type is most likely to be detected by FHR abnormalities alone?", options: ["Overt", "Occult", "Funis", "Complete"], ans: 1 },
+                { q: "In complete cord prolapse, the cord is:", options: ["Partially in vagina", "Beyond the introitus", "Alongside head", "Intra‑abdominal"], ans: 1 },
+                { q: "The term ‘funis presentation’ is another name for:", options: ["Occult prolapse", "Cord presentation (membranes intact)", "Overt prolapse", "Nuchal cord"], ans: 1 },
+                { q: "Nuchal cord refers to:", options: ["Cord around fetal neck", "Cord prolapse", "Cord knot", "Cord thrombosis"], ans: 0 },
+                { q: "Which type of cord prolapse is most emergent and requires immediate delivery?", options: ["Occult", "Overt", "Funis", "All types require rapid intervention"], ans: 3 },
+                { q: "A patient with variable decelerations after ROM but no cord felt on exam may have:", options: ["Occult prolapse", "Overt prolapse", "Funis presentation", "Normal tracing"], ans: 0 },
+                { q: "Cord presentation is often detected by:", options: ["Ultrasound", "X‑ray", "Mother's report", "Blood test"], ans: 0 }
+            ]},
+            clinical: { title: "Clinical Manifestations & Diagnosis", next: "management", questions: [
+                { q: "The most common FHR finding in cord prolapse is:", options: ["Early decelerations", "Variable decelerations or prolonged bradycardia", "Late decelerations", "Sinusoidal pattern"], ans: 1 },
+                { q: "After artificial rupture of membranes, the nurse should immediately:", options: ["Check FHR", "Administer oxytocin", "Apply fundal pressure", "Change patient position"], ans: 0 },
+                { q: "A mother reports feeling something coming out of her vagina after a gush of fluid. The nurse should:", options: ["Perform a vaginal exam", "Call for help and assess visually", "Apply fundal pressure", "Wait 15 minutes"], ans: 1 },
+                { q: "Diagnosis of cord prolapse is confirmed by:", options: ["Ultrasound", "Sterile vaginal exam palpating cord", "FHR monitor only", "Maternal history"], ans: 1 },
+                { q: "Which of the following is a classic sign of cord compression?", options: ["Accelerations", "Variable decelerations", "Tachycardia", "Sinus bradycardia"], ans: 1 },
+                { q: "A patient at 6 cm dilation with ruptured membranes has sudden severe variable decelerations. The nurse’s priority action is:", options: ["Turn patient to left side", "Perform sterile vaginal exam to check for cord", "Increase IV fluids", "Administer oxygen"], ans: 1 },
+                { q: "If the cord is visible at the introitus, the nurse should:", options: ["Push it back", "Cover with warm saline gauze, do not push back", "Cut the cord", "Apply pressure"], ans: 1 },
+                { q: "The most important time to assess FHR after amniotomy is:", options: ["Immediately", "5 minutes later", "15 minutes later", "30 minutes later"], ans: 0 },
+                { q: "A palpated cord feels like:", options: ["Smooth, non‑pulsatile tube", "Pulsatile, rope‑like structure", "Fetal head", "Hard bone"], ans: 1 },
+                { q: "The nurse suspects cord prolapse when there is:", options: ["Fetal tachycardia", "Sudden bradycardia after ROM", "Increased variability", "Early decelerations"], ans: 1 }
+            ]},
+            management: { title: "Emergency Management", next: "nursing", questions: [
+                { q: "The first action when cord prolapse is diagnosed is:", options: ["Call for help and manually elevate presenting part", "Start oxytocin", "Administer magnesium sulfate", "Apply fundal pressure"], ans: 0 },
+                { q: "Which maternal position reduces cord compression?", options: ["Supine", "Knee‑chest or Trendelenburg", "Lithotomy", "Sitting upright"], ans: 1 },
+                { q: "The nurse should place a sterile gloved hand in the vagina to:", options: ["Push the cord back", "Elevate the presenting part off the cord", "Dilate the cervix", "Perform an internal version"], ans: 1 },
+                { q: "The exposed cord should be covered with:", options: ["Dry gauze", "Warm, sterile saline‑soaked gauze", "Ice pack", "Alcohol wipe"], ans: 1 },
+                { q: "Tocolytics (e.g., terbutaline) are given to:", options: ["Speed up contractions", "Relax uterus and reduce pressure on cord", "Induce labor", "Increase placental perfusion"], ans: 1 },
+                { q: "The definitive treatment for cord prolapse is:", options: ["Manual replacement of cord", "Immediate delivery (usually C‑section)", "Tocolytics alone", "Expectant management"], ans: 1 },
+                { q: "If the cervix is fully dilated and vaginal delivery can be accomplished quickly, the provider may:", options: ["Perform vacuum or forceps", "Continue with C‑section only", "Push cord back", "Wait for spontaneous delivery"], ans: 0 },
+                { q: "Oxygen for the mother is given at:", options: ["2 L/min by nasal cannula", "10–12 L/min by face mask", "Room air", "100% by non‑rebreather"], ans: 1 },
+                { q: "The nurse’s hand in the vagina should remain:", options: ["Until patient is comfortable", "Until delivery (cesarean or vaginal)", "Only for 5 minutes", "Until the cord stops pulsating"], ans: 1 },
+                { q: "Which of the following should NOT be done in cord prolapse?", options: ["Elevate presenting part", "Apply fundal pressure", "Trendelenburg position", "Administer oxygen"], ans: 1 }
+            ]},
+            nursing: { title: "Nursing Care & Complications", next: "mnemonics", questions: [
+                { q: "A nurse performing amniotomy should first:", options: ["Confirm presenting part is engaged", "Administer oxytocin", "Perform a vaginal exam only", "Apply external monitor"], ans: 0 },
+                { q: "After rupture of membranes, the nurse must:", options: ["Check FHR immediately", "Wait 30 minutes", "Increase oxytocin", "Position patient supine"], ans: 0 },
+                { q: "The most important role of the nurse during cord prolapse emergency is:", options: ["Maintain manual elevation of presenting part and call for help", "Start IV", "Administer drugs", "Transfer patient"], ans: 0 },
+                { q: "Fetal complications of cord prolapse include:", options: ["Hypoxic‑ischemic encephalopathy", "Cerebral palsy", "Stillbirth", "All of the above"], ans: 3 },
+                { q: "Maternal complications include:", options: ["Infection (chorioamnionitis)", "Postpartum hemorrhage", "Psychological trauma", "All of the above"], ans: 3 },
+                { q: "To prevent cord prolapse during amniotomy, the nurse should:", options: ["Ensure the presenting part is well engaged", "Use high amnihook", "Perform in lithotomy only", "Wait until 10 cm"], ans: 0 },
+                { q: "A patient with known breech and ruptured membranes should be monitored for:", options: ["Cord prolapse every 30 minutes", "Signs of cord prolapse (FHR changes, vaginal exam)", "Only contractions", "Maternal fever"], ans: 1 },
+                { q: "The nurse should document the time of:", options: ["Diagnosis of prolapse", "Call for help", "Delivery", "All of the above"], ans: 3 },
+                { q: "After delivery for cord prolapse, neonatal resuscitation may be needed due to:", options: ["Hypoxia and acidosis", "Sepsis", "Hypoglycemia", "Hyperbilirubinemia"], ans: 0 },
+                { q: "Psychosocial care for a mother after cord prolapse includes:", options: ["Debriefing and emotional support", "Blame", "Avoiding discussion", "Discharge without follow‑up"], ans: 0 }
+            ]},
+            mnemonics: { title: "Mnemonics & Summary", next: "final_quiz_sec", questions: [
+                { q: "The mnemonic for risk factors of cord prolapse is:", options: ["B.P.M.T.", "C.O.R.D.", "S.W.A.", "K.T."], ans: 0 },
+                { q: "In the B.P.M.T. mnemonic, 'B' stands for:", options: ["Breech/malpresentation", "Bradycardia", "Big baby", "Blood pressure"], ans: 0 },
+                { q: "Emergency management mnemonic is:", options: ["C.O.R.D.", "H.E.L.P.E.R.R.", "B.U.B.B.L.E.", "R.E.A.C.H."], ans: 0 },
+                { q: "In C.O.R.D., 'R' stands for:", options: ["Relieve pressure (manual elevation)", "Resuscitate", "Record", "Refer"], ans: 0 },
+                { q: "The mnemonic for cord care 'S.W.A.' means:", options: ["Sterile, Warm saline, Avoid replacement", "Suture, Wrap, Apply", "Squeeze, Wait, Assess", "None"], ans: 0 },
+                { q: "The mnemonic for positioning is:", options: ["Knee‑chest or Trendelenburg", "Supine", "Lithotomy", "Sitting"], ans: 0 },
+                { q: "The mnemonic for types of cord prolapse is:", options: ["O.O.C.", "B.P.M.T.", "C.O.R.D.", "S.W.A."], ans: 0 },
+                { q: "Which mnemonic helps recall immediate actions?", options: ["C.O.R.D.", "B.P.M.T.", "K.T.", "A.B.C."], ans: 0 },
+                { q: "In the C.O.R.D. mnemonic, 'O' stands for:", options: ["Oxygen", "Obstetrician", "Open airway", "Oxytocin"], ans: 0 },
+                { q: "Which of the following is NOT a risk factor mnemonic letter?", options: ["B (breech)", "P (prematurity)", "M (multiple gestation)", "C (cesarean)"], ans: 3 }
+            ]}
+        };
+        // Build final 50-item exam
+        let finalQ = [];
+        for(let sec of ['definition','risk','types','clinical','management','nursing','mnemonics']) {
+            finalQ.push(...quizzes[sec].questions.slice(0,7));
+        }
+        while(finalQ.length < 50) finalQ.push({ q: "The single most important factor for fetal survival in cord prolapse is:", options: ["Gestational age", "Time from diagnosis to delivery", "Birth weight", "Mode of delivery"], ans: 1 });
+        quizzes.final_quiz = { title: "Final 50‑Item Exam: Umbilical Cord Prolapse", next: null, questions: finalQ };
+
+        let currentQuiz = null;
+
+        function unlockFirstSection() { if(!unlockedSections.includes('definition')) { unlockedSections.push('definition'); updateSidebarUI(); } showSection('definition'); }
+        function showSection(sectionId) {
+            if (!unlockedSections.includes(sectionId) && sectionId !== 'home') { alert("Complete the Active Recall Quiz at the bottom of the previous section to unlock."); return; }
+            document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(sectionId)?.classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('bg-cord-light','text-cord-dark','border-r-4','border-cord-dark'));
+            const activeBtn = document.getElementById('btn-'+sectionId);
+            if(activeBtn) activeBtn.classList.add('bg-cord-light','text-cord-dark','border-r-4','border-cord-dark');
+            if(window.innerWidth < 768) document.getElementById('sidebar').classList.add('hidden');
+        }
+        function updateSidebarUI() {
+            const sections = ['home','definition','risk','types','clinical','management','nursing','mnemonics','final_quiz_sec'];
+            sections.forEach(sec => {
+                const btn = document.getElementById('btn-'+sec);
+                if(!btn) return;
+                const lock = btn.querySelector('.fa-lock'), icon = btn.querySelector('.nav-icon');
+                if(unlockedSections.includes(sec) || sec==='home') { btn.classList.remove('locked-section'); if(lock) lock.classList.add('hidden'); if(icon) icon.classList.remove('hidden'); }
+                else { btn.classList.add('locked-section'); if(lock) lock.classList.remove('hidden'); if(icon) icon.classList.add('hidden'); }
+            });
+        }
+        function openQuiz(sectionId) { currentQuiz = sectionId; const qd = quizzes[sectionId]; if(!qd) return; document.getElementById('quiz-title').innerHTML = qd.title; const container = document.getElementById('quiz-questions-container'); container.innerHTML = ''; qd.questions.forEach((q, idx) => { let html = `<div class="bg-slate-50 p-4 rounded-xl mb-4"><p class="font-bold mb-3">${idx+1}. ${q.q}</p><div class="space-y-2">`; q.options.forEach((opt,oi) => { html += `<label class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white cursor-pointer"><input type="radio" name="q${idx}" value="${oi}" class="form-radio text-cord"><span>${opt}</span></label>`; }); html += `</div><div class="feedback-${idx} text-sm mt-2 hidden"></div></div>`; container.innerHTML += html; }); document.getElementById('quiz-submit-btn').classList.remove('hidden'); document.getElementById('quiz-result-container').classList.add('hidden'); document.getElementById('quiz-modal').classList.remove('hidden'); }
+        function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); }
+        function submitQuiz() {
+            const qd = quizzes[currentQuiz];
+            if(!qd) return;
+            let score = 0;
+            for(let i=0; i<qd.questions.length; i++) {
+                const sel = document.querySelector(`input[name="q${i}"]:checked`);
+                if(sel && parseInt(sel.value)===qd.questions[i].ans) score++;
+                const fbDiv = document.querySelector(`.feedback-${i}`);
+                if(fbDiv){
+                    fbDiv.classList.remove('hidden');
+                    const correctTxt = qd.questions[i].options[qd.questions[i].ans];
+                    if(sel && parseInt(sel.value)===qd.questions[i].ans) { fbDiv.innerHTML='<span class="text-green-700">✓ Correct</span>'; fbDiv.parentElement?.classList.add('quiz-feedback-correct'); }
+                    else { const selectedTxt = sel? qd.questions[i].options[parseInt(sel.value)]:"No answer"; fbDiv.innerHTML=`<span class="text-red-700">✗ Incorrect. Correct: ${correctTxt}. You answered: ${selectedTxt}</span>`; fbDiv.parentElement?.classList.add('quiz-feedback-wrong'); }
+                }
+            }
+            let percent = (score/qd.questions.length)*100;
+            let resultDiv = document.getElementById('quiz-result-container');
+            document.getElementById('quiz-submit-btn').classList.add('hidden');
+            resultDiv.classList.remove('hidden');
+            if(percent>=75){
+                if(currentQuiz==='final_quiz'){ resultDiv.innerHTML=`<div class="text-green-600 text-4xl text-center">🎉 Excellent! Score ${score}/${qd.questions.length} (${percent}%)<br>You mastered Cord Prolapse</div><button onclick="closeQuiz()" class="mt-4 bg-cord text-white px-6 py-2 rounded-xl">Close</button>`; return; }
+                if(quizzes[currentQuiz].next && !unlockedSections.includes(quizzes[currentQuiz].next)) unlockedSections.push(quizzes[currentQuiz].next);
+                if(quizzes[currentQuiz].next === 'mnemonics' && !unlockedSections.includes('final_quiz_sec')) unlockedSections.push('final_quiz_sec');
+                updateSidebarUI();
+                resultDiv.innerHTML=`<div class="text-green-600 text-3xl text-center">✅ Passed! (${score}/${qd.questions.length})</div><button onclick="closeQuiz(); showSection('${quizzes[currentQuiz].next}')" class="mt-4 bg-green-600 text-white px-6 py-2 rounded-xl">Unlock Next Section</button>`;
+            } else { resultDiv.innerHTML=`<div class="text-red-600 text-3xl text-center">❌ Failed: ${score}/${qd.questions.length} (${percent}%)<br>Need 75%</div><button onclick="openQuiz('${currentQuiz}')" class="mt-4 bg-slate-600 text-white px-6 py-2 rounded-xl">Try Again</button>`; }
+        }
+        function toggleRecallMode() { const active = !document.body.classList.contains('recall-mode'); const toggle=document.getElementById('recall-toggle'),knob=document.getElementById('recall-knob'); if(active){ document.body.classList.add('recall-mode'); toggle.classList.add('bg-cord-dark'); knob.classList.add('translate-x-6'); } else { document.body.classList.remove('recall-mode'); toggle.classList.remove('bg-cord-dark'); knob.classList.remove('translate-x-6'); } }
+        function toggleMobileMenu() { const s=document.getElementById('sidebar'); if(s.classList.contains('hidden')) s.classList.remove('hidden','flex','absolute','h-full','z-50'); else s.classList.add('hidden'); }
+        document.addEventListener('DOMContentLoaded', () => { updateSidebarUI(); document.querySelectorAll('.reveal-text').forEach(el => el.addEventListener('click', function(){ if(document.body.classList.contains('recall-mode')) this.classList.toggle('revealed'); })); });
+    </script>
+</body>
+</html>
